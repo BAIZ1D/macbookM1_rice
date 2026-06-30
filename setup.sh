@@ -4,6 +4,8 @@
 # ==============================================================================
 # This script configures your new MacBook with the exact same environment:
 # - Homebrew + Riced Shell Utilities (e.g. eza, bat, fd, ripgrep, delta, btop, starship)
+# - Oh My Zsh + custom styling plugins (autosuggestions, syntax highlighting)
+# - Nerd Fonts installation (MesloLGS NF) for theme icons
 # - Custom commands & shims (~/.agent/bin)
 # - HUD logging engine (lnav + mission-control)
 # - Headroom AI proxy autostart + browser daemon
@@ -47,6 +49,30 @@ mkdir -p "$HOME_DIR"/.gemini/antigravity-cli/mcp
 mkdir -p "$HOME_DIR"/.agent/bin
 mkdir -p "$HOME_DIR"/.agent/scripts
 mkdir -p "$HOME_DIR"/Library/Preferences
+
+# 4.5. Install Oh My Zsh and Custom Plugins/Themes
+if [ ! -d "$HOME_DIR/.oh-my-zsh" ]; then
+    echo "[INFO] Installing Oh My Zsh..."
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+fi
+
+P10K_DIR="$HOME_DIR/.oh-my-zsh/custom/themes/powerlevel10k"
+if [ ! -d "$P10K_DIR" ]; then
+    echo "[INFO] Cloning Powerlevel10k theme..."
+    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$P10K_DIR"
+fi
+
+SUGGESTIONS_DIR="$HOME_DIR/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
+if [ ! -d "$SUGGESTIONS_DIR" ]; then
+    echo "[INFO] Cloning zsh-autosuggestions plugin..."
+    git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions "$SUGGESTIONS_DIR"
+fi
+
+HIGHLIGHT_DIR="$HOME_DIR/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
+if [ ! -d "$HIGHLIGHT_DIR" ]; then
+    echo "[INFO] Cloning zsh-syntax-highlighting plugin..."
+    git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$HIGHLIGHT_DIR"
+fi
 
 # 5. Restore Dotfiles
 echo "[INFO] Restoring dotfiles..."
@@ -99,6 +125,24 @@ for file in "${files_to_replace[@]}"; do
     if [ -f "$file" ]; then
         sed -i.bak "s/$escaped_current/$escaped_new/g" "$file"
         rm -f "$file.bak"
+    fi
+done
+
+# 9.7. Install Powerlevel10k MesloLGS NF Fonts
+echo "[INFO] Installing MesloLGS NF fonts for terminal icons..."
+FONT_DIR="$HOME_DIR/Library/Fonts"
+mkdir -p "$FONT_DIR"
+FONTS=(
+    "MesloLGS%20NF%20Regular.ttf"
+    "MesloLGS%20NF%20Bold.ttf"
+    "MesloLGS%20NF%20Italic.ttf"
+    "MesloLGS%20NF%20Bold%20Italic.ttf"
+)
+for font in "${FONTS[@]}"; do
+    font_name=$(echo "$font" | sed 's/%20/ /g')
+    if [ ! -f "$FONT_DIR/$font_name" ]; then
+        echo "[INFO] Downloading $font_name..."
+        curl -fsSL "https://github.com/romkatv/powerlevel10k-media/raw/master/$font" -o "$FONT_DIR/$font_name"
     fi
 done
 
