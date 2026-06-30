@@ -225,7 +225,13 @@
       "command(tr)",
       "command(python3 -c \"import json; print(list(json.load(open('/Users/baizid_alhamid/.gemini/antigravity-cli/settings.json')).keys()))\")",
       "command(dust)",
-      "command(python3 /Users/baizid_alhamid/macbook-rice-sync/gather.py)"
+      "command(python3 /Users/baizid_alhamid/macbook-rice-sync/gather.py)",
+      "command(chmod +x /Users/baizid_alhamid/macbook-rice-sync/setup.sh)",
+      "command(git reset HEAD~1)",
+      "command(git rm)",
+      "command(rm -f dotfiles/agy)",
+      "command(rm -rf .git)",
+      "command(brew list)"
     ]
   },
   "trustedWorkspaces": [

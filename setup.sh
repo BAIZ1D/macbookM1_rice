@@ -4,6 +4,7 @@
 # ==============================================================================
 # This script configures your new MacBook with the exact same environment:
 # - Homebrew + Riced Shell Utilities (e.g. eza, bat, fd, ripgrep, delta, btop, starship)
+# - Extended CLI tools (fastfetch, glow, just, lazygit, yazi, zoxide, fnm, fzf, gum, direnv)
 # - Oh My Zsh + custom styling plugins (autosuggestions, syntax highlighting)
 # - Nerd Fonts installation (MesloLGS NF) for theme icons
 # - Custom commands & shims (~/.agent/bin)
@@ -34,7 +35,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)" || true
 
 # 2. Install Brew Packages
 echo "[INFO] Installing Homebrew dependencies..."
-brew install lnav bat eza fd ripgrep git-delta ouch btop procs duf xh doggo tldr viddy tokei atuin starship skhd python@3.12
+brew install lnav bat eza fd ripgrep git-delta ouch btop procs duf xh doggo tldr viddy tokei atuin starship skhd python@3.12 fastfetch glow just lazygit yazi zoxide fnm fzf gum direnv
 
 # 3. Install Applications via Brew Cask
 echo "[INFO] Installing UI Applications (iTerm2 & OmniWM)..."
@@ -45,6 +46,7 @@ echo "[INFO] Creating configuration directories..."
 mkdir -p "$HOME_DIR"/.local/bin
 mkdir -p "$HOME_DIR"/.config/omniwm
 mkdir -p "$HOME_DIR"/.config/skhd
+mkdir -p "$HOME_DIR"/.config/atuin
 mkdir -p "$HOME_DIR"/.gemini/antigravity-cli/mcp
 mkdir -p "$HOME_DIR"/.agent/bin
 mkdir -p "$HOME_DIR"/.agent/scripts
@@ -83,11 +85,12 @@ cp "$REPO_DIR"/dotfiles/.p10k.zsh "$HOME_DIR"/.p10k.zsh
 cp "$REPO_DIR"/dotfiles/.gitconfig "$HOME_DIR"/.gitconfig
 cp "$REPO_DIR"/dotfiles/.gitignore_global "$HOME_DIR"/.gitignore_global
 
-# 6. Restore Configs (Starship, OmniWM, skhd)
+# 6. Restore Configs (Starship, OmniWM, skhd, Atuin)
 echo "[INFO] Restoring system and application configs..."
 cp "$REPO_DIR"/config/starship.toml "$HOME_DIR"/.config/starship.toml
 cp "$REPO_DIR"/config/omniwm/settings.toml "$HOME_DIR"/.config/omniwm/settings.toml
 cp "$REPO_DIR"/config/skhdrc "$HOME_DIR"/.config/skhd/skhdrc
+cp "$REPO_DIR"/config/atuin/config.toml "$HOME_DIR"/.config/atuin/config.toml
 
 # 7. Restore Agent Shims & Workflows
 echo "[INFO] Restoring Agent configuration and workflows..."

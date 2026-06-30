@@ -16,6 +16,7 @@ FILES_TO_BACKUP = {
     os.path.join(HOME, ".config/starship.toml"): "config/starship.toml",
     os.path.join(HOME, ".config/omniwm/settings.toml"): "config/omniwm/settings.toml",
     os.path.join(HOME, ".config/skhd/skhdrc"): "config/skhdrc",
+    os.path.join(HOME, ".config/atuin/config.toml"): "config/atuin/config.toml",
     os.path.join(HOME, "Library/Preferences/com.googlecode.iterm2.plist"): "iterm2/com.googlecode.iterm2.plist",
     os.path.join(HOME, ".gemini/antigravity-cli/settings.json"): "gemini/settings.json",
 }
