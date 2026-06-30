@@ -85,10 +85,11 @@ sudo chmod +x /opt/homebrew/bin/mission-control
 chmod +x "$HOME_DIR"/.agent/bin/*
 chmod +x "$HOME_DIR"/.agent/scripts/*
 
-# 11. Restore agy CLI Binary
-echo "🛸 Copying agy binary..."
-cp "$REPO_DIR"/dotfiles/agy "$HOME_DIR"/.local/bin/agy
-chmod +x "$HOME_DIR"/.local/bin/agy
+# 11. Restore agy CLI Binary Notice
+echo "🛸 To install the 'agy' CLI binary:"
+echo "   Please download the Antigravity CLI installer or copy the binary directly from your M1 MacBook:"
+echo "   scp your-m1-macbook:~/.local/bin/agy ~/.local/bin/agy"
+echo "   And make sure to run: chmod +x ~/.local/bin/agy"
 
 # 12. Python & Headroom AI installation
 echo "🐍 Installing python dependencies & headroom-ai..."
