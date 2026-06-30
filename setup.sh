@@ -78,6 +78,30 @@ cp "$REPO_DIR"/iterm2/com.googlecode.iterm2.plist "$HOME_DIR"/Library/Preference
 # Clear cache of preferences daemon to load new plist
 killall cfprefsd || true
 
+# 9.5. Replace Hardcoded Home Paths dynamically
+echo "[INFO] Updating hardcoded paths for the new user home directory..."
+CURRENT_USER_HOME="/Users/baizid_alhamid"
+NEW_USER_HOME="$HOME_DIR"
+
+escaped_current=$(echo "$CURRENT_USER_HOME" | sed 's/\//\\\//g')
+escaped_new=$(echo "$NEW_USER_HOME" | sed 's/\//\\\//g')
+
+files_to_replace=(
+    "$HOME_DIR/.zshrc"
+    "$HOME_DIR/.zshenv"
+    "$HOME_DIR/.zprofile"
+    "$HOME_DIR/.gemini/antigravity-cli/settings.json"
+    "$HOME_DIR/.agent/scripts/mission-control.sh"
+    "$HOME_DIR/.agent/scripts/launch-hud.sh"
+)
+
+for file in "${files_to_replace[@]}"; do
+    if [ -f "$file" ]; then
+        sed -i.bak "s/$escaped_current/$escaped_new/g" "$file"
+        rm -f "$file.bak"
+    fi
+done
+
 # 10. Copy and Link HUD launcher to Homebrew bin path
 echo "[INFO] Configuring Mission Control HUD executable..."
 sudo cp "$HOME_DIR"/.agent/scripts/mission-control.sh /opt/homebrew/bin/mission-control
