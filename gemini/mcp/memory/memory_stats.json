@@ -1,0 +1,1 @@
+{"name":"memory_stats","description":"Get statistics about stored memories including count, tag distribution, storage size, and date range.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","properties":{},"type":"object"}}

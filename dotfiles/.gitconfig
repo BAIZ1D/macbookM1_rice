@@ -1,0 +1,9 @@
+[core]
+	pager = delta
+	excludesfile = /Users/baizid_alhamid/.gitignore_global
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	light = false
+	side-by-side = true

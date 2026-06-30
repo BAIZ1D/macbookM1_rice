@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# Smart curl wrapper shim
+# Resolves conflicts between curl-specific options and xh (which it is shimmed to).
+
+# 1. If stdout is not a TTY (piped, redirected, subshell), fallback to real curl
+if [ ! -t 1 ]; then
+    exec /usr/bin/curl "$@"
+fi
+
+# 2. If stdin is not a TTY, fallback to real curl
+if [ ! -t 0 ]; then
+    exec /usr/bin/curl "$@"
+fi
+
+# 3. Check for curl-specific options or flags that conflict with xh
+USE_REAL_CURL=0
+for arg in "$@"; do
+    if [[ "$arg" =~ ^-[a-zA-Z0-9]+$ ]]; then
+        # If the short flag cluster contains options that behave differently or are curl-specific:
+        # -f (curl: --fail, xh: --form)
+        # -s (curl: --silent, xh: --style)
+        # -S (curl: --show-error, xh: --stream)
+        # -x (curl: --proxy, xh: --compress)
+        # -I (curl: --head, xh: --ignore-stdin)
+        # -L (curl: --location, xh: none/unsupported short flag)
+        # -k (curl: --insecure, xh: none/unsupported short flag)
+        # -o, -O (curl/xh: output/download, but safer to use real curl for explicit saving)
+        # -X, -H, -d, -u (curl: request method, headers, data, user)
+        if [[ "$arg" =~ [fsSLIxkoOXHduK] ]]; then
+            USE_REAL_CURL=1
+            break
+        fi
+    elif [[ "$arg" =~ ^-- ]]; then
+        # Match curl-only long options or those conflicting with xh
+        if [[ "$arg" =~ ^--(fail|silent|show-error|location|insecure|request|header|data|user|output|head|compressed|connect-timeout|max-time|retry|user-agent|cookie|referer) ]]; then
+            USE_REAL_CURL=1
+            break
+        fi
+    fi
+done
+
+if [ $USE_REAL_CURL -eq 1 ]; then
+    exec /usr/bin/curl "$@"
+else
+    exec /opt/homebrew/bin/xh "$@"
+fi

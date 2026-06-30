@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "📊 AGENT QUOTA & STATUS (Antigravity/Gemini CLI)"
+echo "-----------------------------------------------"
+if command -v gemini > /dev/null 2>&1; then
+  echo "⏳ Checking Gemini CLI Session Stats..."
+  gemini --list-sessions | head -n 10
+else
+  echo "⚠️ Gemini CLI not found in PATH."
+fi
+echo ""
+echo "📜 SEARCHING LOGS FOR LIMITS..."
+# Search for quota or limit messages in the most recent logs
+/usr/bin/find "$HOME/Library/Application Support/Antigravity/logs" -mmin -60 -type f -name "*.log" -exec grep -iE "quota|limit|usage|rate_limit" {} + | tail -n 5
+echo ""
+echo "⏰ ESTIMATED RESET: Daily at 12:00 AM (Check Google Cloud Console for precise timing)"

@@ -1,0 +1,1 @@
+{"name":"memory_get_links","description":"Get all links associated with a specific memory.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"id":{"description":"Memory ID to get links for","type":"string"}},"required":["id"],"type":"object"}}

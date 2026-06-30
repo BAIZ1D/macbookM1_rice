@@ -1,0 +1,32 @@
+# CodeMender Skill
+
+Autonomous security agent for vulnerability detection, root cause analysis, and automated patching.
+
+## Overview
+CodeMender is a specialized capability within Antigravity designed to maintain the security health of a codebase. It combines reasoning models with program analysis to identify flaws and implement safe fixes.
+
+## Procedures
+
+### 1. Vulnerability Detection
+- Scan the codebase using static analysis tools and pattern matching.
+- Identify deprecated or insecure dependencies.
+- Flag logical fallacies and potential race conditions.
+
+### 2. Root Cause Analysis
+- For any identified flaw, determine the exact location and reason for failure.
+- Trace data flow to confirm explotability.
+
+### 3. Automated Patching
+- Generate a patch that resolves the vulnerability.
+- Ensure functional equivalence (do not break existing features).
+- Use `ruff` or `prettier` to match the project's coding style.
+
+### 4. Empirical Validation
+- Create a test case that reproduces the flaw.
+- Verify that the patch fixes the flaw and passes the test.
+- Run the full test suite to ensure no regressions.
+
+## Rules
+- **Non-Destructive**: Never delete logs or security auditing code.
+- **Specific Fixes**: Only fix the identified vulnerability; avoid "general refactoring" in security patches.
+- **Verification Required**: Every fix must provide empirical proof of correctness.

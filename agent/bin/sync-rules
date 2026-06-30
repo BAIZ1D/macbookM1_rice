@@ -1,0 +1,11 @@
+#!/bin/bash
+echo "🔄 Syncing Global Rules & Shims..."
+# Re-apply PATH to all profiles
+for f in ~/.zshenv ~/.zprofile ~/.zshrc ~/.bash_profile ~/.profile; do
+  [ -f "$f" ] && (grep -q ".agent/bin" "$f" || echo 'export PATH="$HOME/.agent/bin:$HOME/.agent/scripts:$PATH"' >> "$f")
+done
+# Ensure scripts are executable
+chmod +x ~/.agent/bin/* ~/.agent/scripts/*
+echo "✅ Environment synced. Modern shims are active."
+echo "📜 Global Instructions: ~/.gemini/GEMINI.md"
+echo "📏 Canonical Rules: ~/.agent/PROJECT_RULES.md"

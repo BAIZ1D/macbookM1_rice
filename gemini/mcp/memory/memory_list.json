@@ -1,0 +1,1 @@
+{"name":"memory_list","description":"List all stored memories with optional pagination","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"limit":{"description":"Maximum number of entries to return","type":"number"},"offset":{"description":"Number of entries to skip","type":"number"}},"type":"object"}}

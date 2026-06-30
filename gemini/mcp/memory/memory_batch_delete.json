@@ -1,0 +1,1 @@
+{"name":"memory_batch_delete","description":"Delete multiple memory entries in a single atomic operation. Maximum 100 IDs per batch.","parameters":{"$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"ids":{"description":"Array of memory IDs to delete","items":{"type":"string"},"type":"array"}},"required":["ids"],"type":"object"}}
