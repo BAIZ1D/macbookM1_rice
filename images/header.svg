@@ -1,0 +1,20 @@
+<svg width="450" height="100" viewBox="0 0 450 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes slide {
+      0% { transform: translateY(5px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .bg { fill: #1e1e2e; rx: 10px; }
+    .title { fill: #cdd6f4; font-family: monospace; font-size: 22px; font-weight: bold; animation: slide 1s ease-out; }
+    .subtitle { fill: #a6adc8; font-family: monospace; font-size: 13px; animation: slide 1.2s ease-out; }
+    .status-dot { fill: #a6e3a1; animation: pulse 2s infinite ease-in-out; }
+  </style>
+  <rect width="100%" height="100%" class="bg"/>
+  <circle cx="30" cy="50" r="6" class="status-dot"/>
+  <text x="50" y="45" class="title">WORKSTATION SYNC</text>
+  <text x="50" y="72" class="subtitle">Apple Silicon Developer Environment</text>
+</svg>
